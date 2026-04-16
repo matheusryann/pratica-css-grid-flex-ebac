@@ -37,7 +37,7 @@ img {
 /* ===========================
    HEADER / MENU
    =========================== */
-.menu-bg {
+.header {
   background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
   margin: 0 auto;
   display: flex;
@@ -48,53 +48,54 @@ img {
   max-width: 1260px;
 }
 
-.menu-logo {
+.header__logo {
   font-size: 2.25em;
   margin: 0 1rem;
   font-weight: bold;
 }
 
-nav ul {
+.header__menu {
   display: flex;
   flex-wrap: wrap;
 }
 
-nav ul li {
+.header__menu-item {
   padding: 1rem;
   font-size: 1.25em;
 }
 
-nav ul li a {
+.header__menu-link {
   transition:
     color 0.3s ease,
     opacity 0.3s ease;
 }
 
-nav ul li a:hover {
+.header__menu-link:hover {
   color: #4fc3f7;
   opacity: 0.9;
 }
 
-.menu-bg a {
+.header__logo-link,
+.header__menu-link {
   color: white;
 }
 
 /* ===========================
    HOME / HERO
    =========================== */
-.home {
+.hero {
   margin: 0 auto;
   padding: 80px 20px;
   max-width: 1260px;
 }
 
-.home h1 {
+.hero__title {
   font-size: 3em;
   margin-bottom: 1rem;
   color: #1a1a2e;
 }
 
-.home p {
+.hero__text {
   font-size: 1.25em;
   line-height: 1.6;
   color: #555e68;
@@ -111,35 +112,35 @@ nav ul li a:hover {
   max-width: 1260px;
 }
 
-.about-content {
+.about__content {
   flex: 2 1 300px;
   margin: 0 1rem;
 }
 
-.about-content h2 {
+.about__title {
   font-size: 2.25em;
   margin-bottom: 1rem;
   color: #1a1a2e;
 }
 
-.about-content p {
+.about__text {
   font-size: 1.25em;
   line-height: 1.6;
   color: #555e68;
 }
 
-.about-image {
+.about__image {
   flex: 1 1 260px;
   margin: 0 1rem;
   border-radius: 12px;
   overflow: hidden;
 }
 
-.about-image img {
+.about__image-item {
   transition: transform 0.4s ease;
 }
 
-.about-image img:hover {
+.about__image-item:hover {
   transform: scale(1.03);
 }
 
@@ -149,19 +150,19 @@ nav ul li a:hover {
   padding: 0 10px;
 }
 
-.services h2 {
+.services__title {
   font-size: 2.25em;
   margin: 0 0 60px 0;
   color: #1a1a2e;
 }
 
-.services ul {
+.services__list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 1rem;
 }
 
-.services ul li {
+.services__item {
   border-top: 4px solid #2c5364;
   font-size: 1.25em;
   color: #3b4a54;
@@ -174,7 +175,7 @@ nav ul li a:hover {
     box-shadow 0.3s ease;
 }
 
-.services ul li:hover {
+.services__item:hover {
   transform: translateY(-4px);
   box-shadow: 0px 8px 24px rgba(44, 83, 100, 0.15);
 }
@@ -188,19 +189,19 @@ nav ul li a:hover {
   padding: 70px 40px 90px;
 }
 
-.testimonials h2 {
+.testimonials__title {
   font-size: 2.25em;
   color: #ffffff;
   margin-bottom: 2.5rem;
 }
 
-.testimonials-grid {
+.testimonials__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 28px;
 }
 
-.testimonial-card {
+.testimonials__card {
   background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
@@ -210,12 +211,12 @@ nav ul li a:hover {
     box-shadow 0.35s ease;
 }
 
-.testimonial-card:hover {
+.testimonials__card:hover {
   transform: translateY(-6px);
   box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
 }
 
-.testimonial-card p {
+.testimonials__text {
   font-size: 1.15em;
   font-style: italic;
   font-weight: 400;
@@ -224,8 +225,8 @@ nav ul li a:hover {
   margin-bottom: 1.25rem;
 }
 
-.testimonial-card p::before {
-  content: "“";
+.testimonials__text::before {
+  content: "â€œ";
   font-size: 2.5em;
   position: absolute;
   color: rgba(255, 255, 255, 0.3);
@@ -233,8 +234,8 @@ nav ul li a:hover {
   margin-top: -0.75rem;
 }
 
-.testimonial-card p::after {
-  content: "”";
+.testimonials__text::after {
+  content: "â€";
   font-size: 2.5em;
   color: rgba(255, 255, 255, 0.3);
   position: absolute;
@@ -242,19 +243,19 @@ nav ul li a:hover {
   margin-top: -0.75rem;
 }
 
-.testimonial-card:nth-child(1) {
+.testimonials__card--top {
   margin-top: 0px;
 }
 
-.testimonial-card:nth-child(2) {
+.testimonials__card--offset-lg {
   margin-top: 40px;
 }
 
-.testimonial-card:nth-child(3) {
+.testimonials__card--offset-sm {
   margin-top: 16px;
 }
 
-.client-name {
+.testimonials__client-name {
   display: block;
   font-size: 1em;
   font-weight: 700;
@@ -271,30 +272,30 @@ nav ul li a:hover {
   background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
 }
 
-.contact-info {
+.contact__info {
   flex: 1 1 150px;
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
-.contact-info h2 {
+.contact__title {
   font-size: 2.25em;
   color: #ffffff;
   margin-bottom: 1rem;
 }
 
-.contact-info p {
+.contact__text {
   font-size: 1.1em;
   line-height: 1.8;
   color: rgba(255, 255, 255, 0.7);
 }
 
-.contact-info p:first-of-type {
+.contact__text--highlight {
   margin-bottom: 1.5rem;
 }
 
-.form {
+.contact__form {
   flex: 2 1 300px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -302,7 +303,7 @@ nav ul li a:hover {
   padding: 2.5rem 2.25rem;
 }
 
-.form label {
+.contact__label {
   display: block;
   font-size: 0.9em;
   font-weight: 700;
@@ -312,8 +313,7 @@ nav ul li a:hover {
   letter-spacing: 0.08em;
 }
 
-.form input,
-.form textarea {
+.contact__input {
   width: 100%;
   padding: 0.85rem 1rem;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -328,24 +328,22 @@ nav ul li a:hover {
     box-shadow 0.3s ease;
 }
 
-.form input::placeholder,
-.form textarea::placeholder {
+.contact__input::placeholder {
   color: rgba(255, 255, 255, 0.35);
 }
 
-.form input:focus,
-.form textarea:focus {
+.contact__input:focus {
   outline: none;
   border-color: #4fc3f7;
   background: rgba(255, 255, 255, 0.08);
 }
 
-.form textarea {
+.contact__input--textarea {
   resize: vertical;
   min-height: 120px;
 }
 
-.form button {
+.contact__button {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -367,7 +365,7 @@ nav ul li a:hover {
     box-shadow 0.3s ease;
 }
 
-.form button:hover {
+.contact__button:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 28px rgba(79, 195, 247, 0.45);
 }
@@ -380,7 +378,7 @@ nav ul li a:hover {
   text-align: center;
 }
 
-.footer p {
+.footer__text {
   color: #ffffff;
 }
 
@@ -391,37 +389,37 @@ nav ul li a:hover {
 /* TABLETS E ACIMA (768px) */
 @media (max-width: 768px) {
   /* MENU */
-  .menu-bg {
+  .header {
     padding: 1rem 1rem;
     flex-direction: column;
     gap: 1rem;
   }
 
-  .menu-logo {
+  .header__logo {
     font-size: 1.75em;
     margin: 0;
   }
 
-  nav ul {
+  .header__menu {
     justify-content: center;
     flex-wrap: wrap;
   }
 
-  nav ul li {
+  .header__menu-item {
     padding: 0.75rem;
     font-size: 1em;
   }
 
   /* HOME/HERO */
-  .home {
+  .hero {
     padding: 60px 15px;
   }
 
-  .home h1 {
+  .hero__title {
     font-size: 2.25em;
   }
 
-  .home p {
+  .hero__text {
     font-size: 1.1em;
   }
 
@@ -432,37 +430,37 @@ nav ul li a:hover {
     align-items: center;
   }
 
-  .about-content,
-  .about-image {
+  .about__content,
+  .about__image {
     flex: 1 1 100%;
     margin: 0.5rem;
   }
 
-  .about-content h2 {
+  .about__title {
     font-size: 1.75em;
   }
 
-  .about-content p {
+  .about__text {
     font-size: 1em;
   }
 
-  /* SERVIÇOS */
+  /* SERVIÃ‡OS */
   .services {
     padding: 0 15px;
     margin: 40px auto;
   }
 
-  .services h2 {
+  .services__title {
     font-size: 1.75em;
     margin-bottom: 40px;
   }
 
-  .services ul {
+  .services__list {
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 0.75rem;
   }
 
-  .services ul li {
+  .services__item {
     font-size: 1em;
     padding: 1rem 0.75rem;
   }
@@ -472,44 +470,44 @@ nav ul li a:hover {
     padding: 50px 20px 70px;
   }
 
-  .testimonials h2 {
+  .testimonials__title {
     font-size: 1.75em;
     margin-bottom: 2rem;
   }
 
-  .testimonials-grid {
+  .testimonials__grid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
 
-  .testimonial-card {
+  .testimonials__card {
     padding: 1.5rem 1.25rem;
   }
 
-  .testimonial-card p {
+  .testimonials__text {
     font-size: 1em;
   }
 
-  .testimonial-card p::before {
+  .testimonials__text::before {
     font-size: 2em;
     margin-left: -1.2rem;
     margin-top: -0.5rem;
   }
 
-  .testimonial-card p::after {
+  .testimonials__text::after {
     font-size: 2em;
     margin-left: 0rem;
   }
 
-  .testimonial-card:nth-child(1) {
+  .testimonials__card--top {
     margin-top: 0px;
   }
 
-  .testimonial-card:nth-child(2) {
+  .testimonials__card--offset-lg {
     margin-top: 0px;
   }
 
-  .testimonial-card:nth-child(3) {
+  .testimonials__card--offset-sm {
     margin-top: 0px;
   }
 
@@ -520,58 +518,57 @@ nav ul li a:hover {
     gap: 2rem;
   }
 
-  .contact-info h2 {
+  .contact__title {
     font-size: 1.75em;
   }
 
-  .contact-info p {
+  .contact__text {
     font-size: 1em;
   }
 
-  .form {
+  .contact__form {
     flex: 1 1 100%;
     padding: 1.75rem 1.5rem;
   }
 
-  .form input,
-  .form textarea {
+  .contact__input {
     padding: 0.75rem 0.9rem;
     font-size: 1em;
   }
 
-  .form button {
+  .contact__button {
     font-size: 1em;
     padding: 0.9rem 1.5rem;
   }
 }
 
-/* MOBILE (até 480px) */
+/* MOBILE (480px) */
 @media (max-width: 480px) {
   /* MENU */
-  .menu-bg {
+  .header {
     padding: 0.75rem;
   }
 
-  .menu-logo {
+  .header__logo {
     font-size: 1.5em;
   }
 
-  nav ul li {
+  .header__menu-item {
     padding: 0.5rem;
     font-size: 0.9em;
   }
 
   /* HOME/HERO */
-  .home {
+  .hero {
     padding: 40px 10px;
   }
 
-  .home h1 {
+  .hero__title {
     font-size: 1.75em;
     margin-bottom: 0.75rem;
   }
 
-  .home p {
+  .hero__text {
     font-size: 1em;
   }
 
@@ -580,32 +577,32 @@ nav ul li a:hover {
     padding: 30px 10px;
   }
 
-  .about-content h2 {
+  .about__title {
     font-size: 1.5em;
   }
 
-  .about-content p {
+  .about__text {
     font-size: 0.95em;
     line-height: 1.5;
   }
 
-  /* SERVIÇOS */
+  /* SERVIÃ‡OS */
   .services {
     padding: 0 10px;
     margin: 30px auto;
   }
 
-  .services h2 {
+  .services__title {
     font-size: 1.5em;
     margin-bottom: 30px;
   }
 
-  .services ul {
+  .services__list {
     grid-template-columns: 1fr;
     gap: 0.5rem;
   }
 
-  .services ul li {
+  .services__item {
     font-size: 0.95em;
     padding: 0.9rem 0.75rem;
   }
@@ -615,31 +612,31 @@ nav ul li a:hover {
     padding: 40px 15px 50px;
   }
 
-  .testimonials h2 {
+  .testimonials__title {
     font-size: 1.5em;
   }
 
-  .testimonial-card {
+  .testimonials__card {
     padding: 1.25rem 1rem;
   }
 
-  .testimonial-card p {
+  .testimonials__text {
     font-size: 0.95em;
     line-height: 1.6;
   }
 
-  .testimonial-card p::before {
+  .testimonials__text::before {
     font-size: 1.5em;
     margin-left: -1rem;
     margin-top: -0.4rem;
   }
 
-  .testimonial-card p::after {
+  .testimonials__text::after {
     font-size: 1.5em;
     margin-left: -0.1rem;
   }
 
-  .client-name {
+  .testimonials__client-name {
     font-size: 0.9em;
   }
 
@@ -648,39 +645,38 @@ nav ul li a:hover {
     padding: 40px 15px 50px;
   }
 
-  .contact-info h2 {
+  .contact__title {
     font-size: 1.5em;
   }
 
-  .contact-info p {
+  .contact__text {
     font-size: 0.95em;
   }
 
-  .form {
+  .contact__form {
     padding: 1.5rem 1rem;
   }
 
-  .form label {
+  .contact__label {
     font-size: 0.8em;
   }
 
-  .form input,
-  .form textarea {
+  .contact__input {
     padding: 0.7rem 0.8rem;
     font-size: 0.95em;
     margin-bottom: 0.8em;
   }
 
-  .form textarea {
+  .contact__input--textarea {
     min-height: 100px;
   }
 
-  .form button {
+  .contact__button {
     font-size: 0.95em;
     padding: 0.8rem 1.2rem;
   }
 
-  .footer p {
+  .footer__text {
     font-size: 0.9em;
   }
 }
