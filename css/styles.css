@@ -226,7 +226,7 @@ img {
 }
 
 .testimonials__text::before {
-  content: "â€œ";
+  content: "“";
   font-size: 2.5em;
   position: absolute;
   color: rgba(255, 255, 255, 0.3);
@@ -235,7 +235,7 @@ img {
 }
 
 .testimonials__text::after {
-  content: "â€";
+  content: "”";
   font-size: 2.5em;
   color: rgba(255, 255, 255, 0.3);
   position: absolute;
@@ -444,7 +444,7 @@ img {
     font-size: 1em;
   }
 
-  /* SERVIÃ‡OS */
+  /* SERVIÇOS */
   .services {
     padding: 0 15px;
     margin: 40px auto;
@@ -586,7 +586,7 @@ img {
     line-height: 1.5;
   }
 
-  /* SERVIÃ‡OS */
+  /* SERVIÇOS */
   .services {
     padding: 0 10px;
     margin: 30px auto;
