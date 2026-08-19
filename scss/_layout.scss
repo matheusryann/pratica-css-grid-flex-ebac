@@ -1,0 +1,109 @@
+@use "sass:math";
+@use "variaveis" as *;
+@use "mixins" as *;
+
+.header {
+  @include container;
+  @include flex-entre;
+  @include gradiente-escuro;
+  flex-wrap: wrap;
+  padding: math.div($espacamento * 3, 4) $espacamento;
+
+  @include tablet {
+    padding: math.div($espacamento, 2);
+    flex-direction: column;
+    gap: math.div($espacamento, 2);
+  }
+
+  @include mobile {
+    padding: $espacamento * 0.375;
+  }
+}
+
+.hero {
+  @include container;
+  padding: $espacamento * 2.5 $espacamento * 0.625;
+
+  @include tablet {
+    padding: $espacamento * 1.875 $espacamento * 0.46875;
+  }
+
+  @include mobile {
+    padding: $espacamento * 1.25 math.div($espacamento, 2);
+  }
+}
+
+.about {
+  @include container;
+  border-top: 2px solid $cor-borda;
+  border-bottom: 2px solid $cor-borda;
+  padding: $espacamento * 1.875 0;
+  display: flex;
+  flex-wrap: wrap;
+
+  @include tablet {
+    padding: $espacamento * 1.25 $espacamento * 0.46875;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  @include mobile {
+    padding: $espacamento * 0.9375 math.div($espacamento, 2);
+  }
+}
+
+.services {
+  @include container;
+  margin: $espacamento * 1.875 auto;
+  padding: 0 math.div($espacamento, 4);
+
+  @include tablet {
+    padding: 0 $espacamento * 0.46875;
+    margin: $espacamento * 1.25 auto;
+  }
+
+  @include mobile {
+    padding: 0 math.div($espacamento, 2);
+    margin: $espacamento * 0.9375 auto;
+  }
+}
+
+.testimonials {
+  @include container;
+  @include gradiente-escuro;
+  padding: $espacamento * 2.1875 $espacamento * 1.25 $espacamento * 2.8125;
+  border-radius: 0;
+
+  @include tablet {
+    padding: $espacamento * 1.5625 $espacamento * 0.625 $espacamento * 2.1875;
+  }
+
+  @include mobile {
+    padding: $espacamento * 1.25 $espacamento * 0.46875 $espacamento * 1.5625;
+  }
+}
+
+.contact {
+  @include container;
+  @include gradiente-escuro;
+  padding: $espacamento * 2.5 $espacamento * 1.25 $espacamento * 2.8125;
+  display: flex;
+  flex-wrap: wrap;
+
+  @include tablet {
+    padding: $espacamento * 1.5625 $espacamento * 0.625 $espacamento * 2.1875;
+    flex-direction: column;
+    gap: $espacamento;
+  }
+
+  @include mobile {
+    padding: $espacamento * 1.25 $espacamento * 0.46875 $espacamento * 1.5625;
+  }
+}
+
+.footer {
+  @include container;
+  background: $cor-gradiente-inicio;
+  padding: $espacamento;
+  text-align: center;
+}

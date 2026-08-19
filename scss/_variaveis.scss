@@ -1,0 +1,30 @@
+// Paleta
+$cor-texto: #1a1a2e;
+$cor-texto-secundario: #555e68;
+$cor-texto-servico: #3b4a54;
+$cor-fundo: #fafafa;
+$cor-branco: #ffffff;
+$cor-accent: #4fc3f7;
+$cor-accent-escuro: #0288d1;
+$cor-gradiente-inicio: #0f2027;
+$cor-gradiente-meio: #203a43;
+$cor-gradiente-fim: #2c5364;
+$cor-borda: #e0e7ee;
+$cor-sombra: rgba(0, 0, 0, 0.1);
+$cor-sombra-hover: rgba(44, 83, 100, 0.15);
+
+// Tipografia
+$fonte-principal: "Nunito", Helvetica, sans-serif;
+$fonte-tamanho-base: 1rem;
+$fonte-tamanho-titulo: 2.25em;
+$fonte-tamanho-hero: 3em;
+$fonte-tamanho-texto: 1.25em;
+
+// Espaçamentos (base para operadores SASS)
+$espacamento: 2rem;
+$largura-maxima: 1260px;
+$raio-borda: 12px;
+
+// Breakpoints
+$breakpoint-tablet: 768px;
+$breakpoint-mobile: 480px;

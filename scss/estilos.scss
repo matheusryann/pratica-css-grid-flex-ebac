@@ -1,0 +1,6 @@
+// Arquivo principal: importa os partials com o sistema de módulos do SASS
+@use "variaveis" as *;
+@use "mixins" as *;
+@use "base";
+@use "layout";
+@use "componentes";

@@ -1,0 +1,13 @@
+{
+  "name": "agencia-criativa-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Site da Agência Criativa Web — CSS compilado a partir de SASS",
+  "scripts": {
+    "sass": "node compile-sass.js",
+    "sass:watch": "node compile-sass.js --watch"
+  },
+  "devDependencies": {
+    "sass": "^1.90.0"
+  }
+}

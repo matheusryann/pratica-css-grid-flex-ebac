@@ -1,0 +1,498 @@
+@use "sass:math";
+@use "variaveis" as *;
+@use "mixins" as *;
+
+.header {
+  &__logo {
+    font-size: $fonte-tamanho-titulo;
+    margin: 0 math.div($espacamento, 2);
+    font-weight: bold;
+
+    @include tablet {
+      font-size: 1.75em;
+      margin: 0;
+    }
+
+    @include mobile {
+      font-size: 1.5em;
+    }
+  }
+
+  &__menu {
+    display: flex;
+    flex-wrap: wrap;
+
+    @include tablet {
+      justify-content: center;
+    }
+
+    &-item {
+      padding: math.div($espacamento, 2);
+      font-size: $fonte-tamanho-texto;
+
+      @include tablet {
+        padding: $espacamento * 0.375;
+        font-size: $fonte-tamanho-base;
+      }
+
+      @include mobile {
+        padding: math.div($espacamento, 4);
+        font-size: 0.9em;
+      }
+    }
+
+    &-link {
+      transition:
+        color 0.3s ease,
+        opacity 0.3s ease;
+
+      &:hover {
+        color: $cor-accent;
+        opacity: 0.9;
+      }
+    }
+  }
+
+  &__logo-link,
+  &__menu-link {
+    color: $cor-branco;
+  }
+}
+
+.hero {
+  &__title {
+    font-size: $fonte-tamanho-hero;
+    margin-bottom: math.div($espacamento, 2);
+    color: $cor-texto;
+
+    @include tablet {
+      font-size: $fonte-tamanho-titulo;
+    }
+
+    @include mobile {
+      font-size: 1.75em;
+      margin-bottom: calc(#{$espacamento} / 2 * 0.75);
+    }
+  }
+
+  &__text {
+    font-size: $fonte-tamanho-texto;
+    line-height: 1.6;
+    color: $cor-texto-secundario;
+    max-width: 740px;
+
+    @include tablet {
+      font-size: 1.1em;
+    }
+
+    @include mobile {
+      font-size: $fonte-tamanho-base;
+    }
+  }
+}
+
+.about {
+  &__content {
+    flex: 2 1 300px;
+    margin: 0 math.div($espacamento, 2);
+  }
+
+  &__content,
+  &__image {
+    @include tablet {
+      flex: 1 1 100%;
+      margin: calc(#{$espacamento} / 4);
+    }
+  }
+
+  &__title {
+    font-size: $fonte-tamanho-titulo;
+    margin-bottom: math.div($espacamento, 2);
+    color: $cor-texto;
+
+    @include tablet {
+      font-size: 1.75em;
+    }
+
+    @include mobile {
+      font-size: 1.5em;
+    }
+  }
+
+  &__text {
+    font-size: $fonte-tamanho-texto;
+    line-height: 1.6;
+    color: $cor-texto-secundario;
+
+    @include tablet {
+      font-size: $fonte-tamanho-base;
+    }
+
+    @include mobile {
+      font-size: 0.95em;
+      line-height: 1.5;
+    }
+  }
+
+  &__image {
+    flex: 1 1 260px;
+    margin: 0 math.div($espacamento, 2);
+    border-radius: $raio-borda;
+    overflow: hidden;
+
+    &-item {
+      transition: transform 0.4s ease;
+
+      &:hover {
+        transform: scale(1.03);
+      }
+    }
+  }
+}
+
+.services {
+  &__title {
+    font-size: $fonte-tamanho-titulo;
+    margin: 0 0 $espacamento * 1.875 0;
+    color: $cor-texto;
+
+    @include tablet {
+      font-size: 1.75em;
+      margin-bottom: $espacamento * 1.25;
+    }
+
+    @include mobile {
+      font-size: 1.5em;
+      margin-bottom: $espacamento * 0.9375;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: math.div($espacamento, 2);
+
+    @include tablet {
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: $espacamento * 0.375;
+    }
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: math.div($espacamento, 4);
+    }
+  }
+
+  &__item {
+    border-top: 4px solid $cor-gradiente-fim;
+    font-size: $fonte-tamanho-texto;
+    color: $cor-texto-servico;
+    background: $cor-branco;
+    padding: $espacamento * 0.625 math.div($espacamento, 2);
+    border-radius: 0 0 0.625em 0.625em;
+    box-shadow: 0 4px 12px $cor-sombra;
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px $cor-sombra-hover;
+    }
+
+    @include tablet {
+      font-size: $fonte-tamanho-base;
+      padding: math.div($espacamento, 2) $espacamento * 0.375;
+    }
+
+    @include mobile {
+      font-size: 0.95em;
+      padding: $espacamento * 0.45 $espacamento * 0.375;
+    }
+  }
+}
+
+.testimonials {
+  &__title {
+    font-size: $fonte-tamanho-titulo;
+    color: $cor-branco;
+    margin-bottom: $espacamento * 1.25;
+
+    @include tablet {
+      font-size: 1.75em;
+      margin-bottom: $espacamento;
+    }
+
+    @include mobile {
+      font-size: 1.5em;
+    }
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: $espacamento * 0.875;
+
+    @include tablet {
+      grid-template-columns: 1fr;
+      gap: $espacamento * 0.625;
+    }
+  }
+
+  &__card {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: $espacamento $espacamento * 0.875;
+    transition:
+      transform 0.35s ease,
+      box-shadow 0.35s ease;
+
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+    }
+
+    &--top {
+      margin-top: 0;
+    }
+
+    &--offset-lg {
+      margin-top: $espacamento * 1.25;
+    }
+
+    &--offset-sm {
+      margin-top: $espacamento * 0.5;
+    }
+
+    @include tablet {
+      padding: $espacamento * 0.75 $espacamento * 0.625;
+
+      &--top,
+      &--offset-lg,
+      &--offset-sm {
+        margin-top: 0;
+      }
+    }
+
+    @include mobile {
+      padding: $espacamento * 0.625 math.div($espacamento, 2);
+    }
+  }
+
+  &__text {
+    font-size: 1.15em;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: calc(#{$espacamento} / 1.6);
+
+    &::before,
+    &::after {
+      font-size: 2.5em;
+      position: absolute;
+      color: rgba(255, 255, 255, 0.3);
+      margin-top: $espacamento * -0.375;
+    }
+
+    &::before {
+      content: "“";
+      margin-left: $espacamento * -0.75;
+    }
+
+    &::after {
+      content: "”";
+      margin-left: $espacamento * -0.1;
+    }
+
+    @include tablet {
+      font-size: $fonte-tamanho-base;
+
+      &::before,
+      &::after {
+        font-size: 2em;
+      }
+
+      &::before {
+        margin-left: $espacamento * -0.6;
+        margin-top: math.div($espacamento, -4);
+      }
+
+      &::after {
+        margin-left: 0;
+      }
+    }
+
+    @include mobile {
+      font-size: 0.95em;
+      line-height: 1.6;
+
+      &::before,
+      &::after {
+        font-size: 1.5em;
+      }
+
+      &::before {
+        margin-left: math.div($espacamento, -2);
+        margin-top: $espacamento * -0.2;
+      }
+
+      &::after {
+        margin-left: $espacamento * -0.05;
+      }
+    }
+  }
+
+  &__client-name {
+    display: block;
+    font-size: $fonte-tamanho-base;
+    font-weight: 700;
+    color: $cor-accent;
+    letter-spacing: 0.2em;
+
+    @include mobile {
+      font-size: 0.9em;
+    }
+  }
+}
+
+.contact {
+  &__info {
+    flex: 1 1 150px;
+    display: flex;
+    flex-direction: column;
+    gap: $espacamento * 0.625;
+  }
+
+  &__title {
+    font-size: $fonte-tamanho-titulo;
+    color: $cor-branco;
+    margin-bottom: math.div($espacamento, 2);
+
+    @include tablet {
+      font-size: 1.75em;
+    }
+
+    @include mobile {
+      font-size: 1.5em;
+    }
+  }
+
+  &__text {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.7);
+
+    &--highlight {
+      margin-bottom: $espacamento * 0.75;
+    }
+
+    @include tablet {
+      font-size: $fonte-tamanho-base;
+    }
+
+    @include mobile {
+      font-size: 0.95em;
+    }
+  }
+
+  &__form {
+    flex: 2 1 300px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: $espacamento * 1.25 $espacamento * 1.125;
+
+    @include tablet {
+      flex: 1 1 100%;
+      padding: $espacamento * 0.875 $espacamento * 0.75;
+    }
+
+    @include mobile {
+      padding: $espacamento * 0.75 math.div($espacamento, 2);
+    }
+  }
+
+  &__label {
+    display: block;
+    font-size: 0.9em;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: calc(#{$espacamento} / 4);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+
+    @include mobile {
+      font-size: 0.8em;
+    }
+  }
+
+  &__input {
+    width: 100%;
+    padding: $espacamento * 0.425 math.div($espacamento, 2);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    margin-bottom: $fonte-tamanho-base;
+    background: rgba(255, 255, 255, 0.05);
+    color: $cor-branco;
+    font-family: $fonte-principal;
+    font-size: $fonte-tamanho-base;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.3s ease;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.35);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $cor-accent;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    &--textarea {
+      resize: vertical;
+      min-height: 120px;
+
+      @include mobile {
+        min-height: 100px;
+      }
+    }
+
+    @include tablet {
+      padding: $espacamento * 0.375 $espacamento * 0.45;
+    }
+
+    @include mobile {
+      padding: $espacamento * 0.35 $espacamento * 0.4;
+      font-size: 0.95em;
+      margin-bottom: 0.8em;
+    }
+  }
+
+  &__button {
+    @include botao-basico;
+
+    @include tablet {
+      font-size: $fonte-tamanho-base;
+      padding: $espacamento * 0.45 $espacamento * 0.75;
+    }
+
+    @include mobile {
+      font-size: 0.95em;
+      padding: $espacamento * 0.4 $espacamento * 0.6;
+    }
+  }
+}
+
+.footer {
+  &__text {
+    color: $cor-branco;
+
+    @include mobile {
+      font-size: 0.9em;
+    }
+  }
+}

@@ -1,0 +1,61 @@
+@use "sass:math";
+@use "variaveis" as *;
+
+@mixin container {
+  max-width: $largura-maxima;
+  margin: 0 auto;
+}
+
+@mixin flex-entre($alinhamento: center, $justificacao: space-between) {
+  display: flex;
+  align-items: $alinhamento;
+  justify-content: $justificacao;
+}
+
+@mixin botao-basico {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: math.div($espacamento, 2) $espacamento;
+  margin-top: calc(#{$espacamento} / 4);
+  font-family: $fonte-principal;
+  font-size: 1.1em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: $cor-branco;
+  background: linear-gradient(135deg, $cor-accent, $cor-accent-escuro);
+  border: none;
+  border-radius: $raio-borda;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(79, 195, 247, 0.35);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(79, 195, 247, 0.45);
+  }
+}
+
+@mixin gradiente-escuro {
+  background: linear-gradient(
+    135deg,
+    $cor-gradiente-inicio,
+    $cor-gradiente-meio,
+    $cor-gradiente-fim
+  );
+}
+
+@mixin tablet {
+  @media (max-width: $breakpoint-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $breakpoint-mobile) {
+    @content;
+  }
+}
